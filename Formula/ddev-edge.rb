@@ -5,15 +5,15 @@
 class DdevEdge < Formula
   desc "DDEV"
   homepage "https://github.com/ddev-test/ddev"
-  version "1.110.3-alpha1"
+  version "1.110.3"
   license "Apache-2.0"
 
-  depends_on "mkcert"
+  depends_on "ddev/ddev/ddev-mkcert"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/ddev-test/ddev/releases/download/v1.110.3-alpha1/ddev_macos-amd64.v1.110.3-alpha1.tar.gz"
-      sha256 "1f499f6ff9de1bbce254eaae89be718ee0f8de46436c2092e1711be74b58356e"
+      url "https://github.com/ddev-test/ddev/releases/download/v1.110.3/ddev_macos-amd64.v1.110.3.tar.gz"
+      sha256 "3dc67bb8297d22cded9cb0e199c9e87c5b336a932c54882f43cc9a0197c3bc66"
 
       define_method(:install) do
         if build.head?
@@ -38,8 +38,8 @@ class DdevEdge < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/ddev-test/ddev/releases/download/v1.110.3-alpha1/ddev_macos-arm64.v1.110.3-alpha1.tar.gz"
-      sha256 "148e36beabd55e5c8a5389d7efa822f0a4681afb554bc29af24df7f72e328eff"
+      url "https://github.com/ddev-test/ddev/releases/download/v1.110.3/ddev_macos-arm64.v1.110.3.tar.gz"
+      sha256 "27146268618de910091048ad6bdfb899af8177938dbf6de1b48d10cce13c76c2"
 
       define_method(:install) do
         if build.head?
@@ -67,8 +67,8 @@ class DdevEdge < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/ddev-test/ddev/releases/download/v1.110.3-alpha1/ddev_linux-amd64.v1.110.3-alpha1.tar.gz"
-      sha256 "914dac211df889cb45094d92612b0d40b51423171f27c10b1054878d4789ad07"
+      url "https://github.com/ddev-test/ddev/releases/download/v1.110.3/ddev_linux-amd64.v1.110.3.tar.gz"
+      sha256 "4e1a24f3fc1be6717cf6dd68448639b7786542ad0cb1e63af37df71e9e448798"
       define_method(:install) do
         if build.head?
             system "sh", "-c", "git fetch --unshallow >/dev/null 2>&1" if File.exist?("#{HOMEBREW_REPOSITORY}/.git/shallow")
@@ -92,8 +92,8 @@ class DdevEdge < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/ddev-test/ddev/releases/download/v1.110.3-alpha1/ddev_linux-arm64.v1.110.3-alpha1.tar.gz"
-      sha256 "8382c03b8f04dd536c87c246952bf9023e6d4e39f14e2f63487f5790436a25d2"
+      url "https://github.com/ddev-test/ddev/releases/download/v1.110.3/ddev_linux-arm64.v1.110.3.tar.gz"
+      sha256 "8e88b848ee622c561a623ed4213b5a493e576109656cae400616765a8b64b6b4"
       define_method(:install) do
         if build.head?
             system "sh", "-c", "git fetch --unshallow >/dev/null 2>&1" if File.exist?("#{HOMEBREW_REPOSITORY}/.git/shallow")
@@ -133,6 +133,7 @@ class DdevEdge < Formula
         Please run:
           rm -rf "$(brew --repo #{tap.full_name})"
           brew uninstall -f ddev ddev-edge
+          brew trust ddev/ddev ddev/ddev-edge
           brew install ddev/ddev-edge/ddev-edge
       EOS
     end
